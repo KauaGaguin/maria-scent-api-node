@@ -1,0 +1,484 @@
+/* ==========================================================================
+   RESET E VARIÁVEIS
+   ========================================================================== */
+:root {
+    --primary: #bfa14a;       /* Dourado Principal */
+    --primary-hover: #a88f3c; /* Dourado Escuro */
+    --text: #333;             /* Texto Principal */
+    --text-light: #666;       /* Texto Secundário */
+    --bg-body: #f4f4f4;       /* Fundo da Página */
+    --white: #ffffff;         /* Fundo dos Cards */
+    --border: #e0e0e0;        /* Bordas */
+    --danger: #dc3545;        /* Vermelho (Erro/Deletar) */
+    --success: #28a745;       /* Verde (Sucesso) */
+    --shadow: 0 2px 10px rgba(0,0,0,0.05); /* Sombra Suave */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   LAYOUT PRINCIPAL
+   ========================================================================== */
+.admin-container {
+    display: flex;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Sidebar Fixa */
+.sidebar {
+    width: 260px;
+    background-color: var(--white);
+    border-right: 1px solid var(--border);
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; bottom: 0; left: 0;
+    z-index: 1000;
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+}
+
+/* Conteúdo */
+main {
+    flex: 1;
+    padding: 40px;
+    margin-left: 260px; /* Espaço da sidebar */
+    width: calc(100% - 260px);
+    transition: margin-left 0.3s ease, width 0.3s ease;
+}
+
+/* ==========================================================================
+   ELEMENTOS DA SIDEBAR
+   ========================================================================== */
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+   color: var(--text);
+    text-align: center;
+    margin-bottom: 30px;
+    letter-spacing: -0.5px;
+}
+.logo-scent { color: var(--primary); }
+
+.menu { display: flex; flex-direction: column; gap: 8px; }
+
+.menu-divider {
+    height: 1px;
+    background-color: var(--border);
+    margin: 10px 0;
+}
+
+.menu a {
+    display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+    color: var(--text-light); text-decoration: none; font-weight: 500; font-size: 14px;
+    border-radius: 8px; transition: all 0.2s ease;
+}
+
+.menu a:hover, .menu a.ativo {
+    background-color: #fffbf0; color: var(--primary);
+}
+.menu a i { width: 20px; text-align: center; }
+
+/* Estilo especial para o botão Sair na sidebar */
+.text-danger { color: var(--danger) !important; }
+.text-danger:hover { background-color: #ffecec !important; }
+
+.btn-voltar {
+    margin-top: auto; color: var(--primary) !important; font-weight: 600;
+    border-top: 1px solid var(--border); padding-top: 20px !important;
+}
+
+.close-btn {
+    display: none; position: absolute; top: 15px; right: 20px;
+    background: none; border: none; font-size: 28px; color: var(--text-light); cursor: pointer;
+}
+
+/* ==========================================================================
+   HEADER E TOPO
+   ========================================================================== */
+.admin-header {
+    display: flex; justify-content: flex-end; align-items: center;
+    margin-bottom: 30px; height: 50px;
+}
+
+.menu-btn {
+    display: none; background: none; border: none; font-size: 24px;
+    color: var(--text); cursor: pointer; margin-right: auto;
+}
+
+.admin-info { display: flex; align-items: center; gap: 15px; font-weight: 500; font-size: 14px; }
+
+/* O botão antigo .logout-btn foi removido do HTML, mas mantemos a classe caso precise */
+.logout-btn { display: none; } 
+
+/* ==========================================================================
+   DASHBOARD (CARDS)
+   ========================================================================== */
+.cards-superior {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: var(--white); padding: 25px; border-radius: 12px;
+    box-shadow: var(--shadow); border-bottom: 3px solid transparent;
+    transition: transform 0.2s;
+}
+.card:hover { transform: translateY(-3px); border-bottom-color: var(--primary); }
+
+.card h3 { font-size: 13px; color: #999; text-transform: uppercase; font-weight: 600; margin-bottom: 10px; }
+.card p { font-size: 28px; font-weight: 700; color: var(--text); margin: 0; }
+.metric-card { border-left: 4px solid var(--danger); }
+
+/* ==========================================================================
+   MÓDULOS (CARDS GRANDES E FORMULÁRIOS)
+   ========================================================================== */
+section { display: none; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)} }
+
+section > h2 {
+    font-size: 24px; color: var(--text); margin-bottom: 20px;
+    border-left: 5px solid var(--primary); padding-left: 15px;
+}
+
+.card-grande {
+    background: var(--white); padding: 30px; border-radius: 12px;
+    box-shadow: var(--shadow); margin-bottom: 30px;
+    width: 100%; 
+}
+
+h3 { font-size: 18px; margin-bottom: 20px; color: var(--text); border-bottom: 1px solid #eee; padding-bottom: 10px; }
+
+/* Formulários */
+.form-group { margin-bottom: 15px; }
+
+label {
+    display: block; margin-bottom: 8px; font-weight: 500;
+    font-size: 14px; color: var(--text);
+}
+
+input[type="text"], input[type="number"], input[type="email"], input[type="password"],
+input[type="date"], input[type="datetime-local"], select, textarea {
+    width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 6px;
+    font-size: 14px; font-family: inherit; background-color: #fafafa;
+    transition: border-color 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--primary); background-color: #fff;
+}
+
+/* --- CHECKBOXES E MARKETING --- */
+.checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+.checkbox-wrapper input[type="checkbox"] {
+    width: 20px; height: 20px; margin: 0; cursor: pointer;
+}
+.checkbox-wrapper span { font-size: 14px; font-weight: 500; color: var(--text); }
+
+.checkbox-group {
+    display: flex; flex-wrap: wrap; gap: 20px; margin-top: 15px;
+    padding: 15px; background: #f9f9f9; border-radius: 6px; border: 1px solid #eee;
+}
+.checkbox-group label {
+    margin: 0; cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: normal;
+}
+.checkbox-group input { width: 18px; height: 18px; margin: 0; }
+
+.btn-primary {
+    background-color: #333; color: #fff; border: none; padding: 12px 25px;
+    border-radius: 6px; font-size: 15px; font-weight: 500; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px; transition: background 0.3s;
+}
+.btn-primary:hover { background-color: var(--primary); }
+
+/* Marketing */
+.marketing-canais { display: flex; gap: 20px; margin-bottom: 20px; }
+.canal-opcao { flex: 1; position: relative; cursor: pointer; }
+.canal-opcao input { position: absolute; opacity: 0; } 
+.canal-card {
+    display: flex; align-items: center; gap: 15px; padding: 15px;
+    border: 2px solid var(--border); border-radius: 8px; background: #fff; transition: all 0.2s;
+}
+.canal-icon { font-size: 24px; color: #ccc; }
+.canal-texto h4 { margin: 0; font-size: 15px; }
+.canal-texto p { margin: 0; font-size: 12px; color: #888; }
+.canal-opcao input:checked + .canal-card { border-color: var(--primary); background-color: #fffbf0; }
+.canal-opcao input:checked + .canal-card .canal-icon { color: var(--primary); }
+/* =========================================================
+   ESTILO DE PEDIDOS (TEMA MARIA SCENT)
+   ========================================================= */
+
+/* Grupo de Botões */
+.acoes-group-botoes {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Botão Base do Admin */
+.btn-acao-adm {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: 1px solid #1c1c1c; /* Borda Preta */
+    background-color: transparent;
+    color: #1c1c1c;
+    font-family: 'Poppins', sans-serif; /* Sua fonte padrão */
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Hover Geral (Fica Preto com texto Branco) */
+.btn-acao-adm:hover {
+    background-color: #1c1c1c;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+/* Variação: Concluir (Destaque Dourado no Hover) */
+.btn-concluir-adm {
+    border-color: #bfa14a;
+    color: #bfa14a; /* Texto Dourado */
+}
+.btn-concluir-adm:hover {
+    background-color: #bfa14a;
+    color: #fff;
+    border-color: #bfa14a;
+}
+
+/* Variação: Excluir (Vermelho discreto no Hover) */
+.btn-excluir-adm:hover {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    color: #fff;
+}
+
+/* Status Limpo (Texto Simples) */
+.status-normal {
+    color: #555;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.status-concluido {
+    color: #27ae60; /* Verde escuro elegante */
+    font-weight: 700;
+}
+
+.status-cancelado {
+    color: #c0392b; /* Vermelho escuro elegante */
+    text-decoration: line-through;
+}
+/* =========================================================
+   UPLOAD POR LINK (ESTILO ADMIN)
+   ========================================================= */
+
+.grupo-input-imagem {
+    background: #fff;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.grupo-input-imagem label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+/* O Campo de Texto (URL) */
+.input-url-custom {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.3s;
+}
+
+.input-url-custom:focus {
+    border-color: #bfa14a; /* Cor Dourada do Tema */
+    box-shadow: 0 0 5px rgba(191, 161, 74, 0.2);
+}
+
+/* Caixa de Prévia */
+.preview-container {
+    margin-top: 15px;
+    width: 100%;
+    height: 200px; /* Altura fixa */
+    background-color: #f9f9f9;
+    border: 2px dashed #ddd;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Imagem dentro da prévia */
+#img-preview {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: none; /* Começa invisível */
+}
+
+#msg-sem-imagem {
+    color: #999;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+/* ==========================================================================
+   TABELAS E LISTAS
+   ========================================================================== */
+.tabela-container-mobile { overflow-x: auto; }
+.tabela-admin { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 15px; min-width: 600px; }
+.tabela-admin th { text-align: left; padding: 15px; background-color: #f8f8f8; color: var(--text-light); font-weight: 600; border-bottom: 2px solid var(--primary); }
+.tabela-admin td { padding: 15px; border-bottom: 1px solid var(--border); color: var(--text); }
+.tabela-admin tr:hover { background-color: #fafafa; }
+
+/* ESTILO DOS BOTÕES DE AÇÃO (TABELA E LISTA) */
+.btn-acao-group {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-editar {
+    background-color: var(--primary); /* Amarelo */
+    color: #333;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+.btn-editar:hover { background-color: var(--primary-hover); }
+
+.btn-deletar {
+    background-color: var(--danger); /* Vermelho */
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+.btn-deletar:hover { background-color: #bd2130; }
+
+/* LISTA DE PRODUTOS (Estilo Card) */
+.lista-admin { list-style: none; padding: 0; margin-top: 0; }
+.lista-admin li {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    padding: 20px; 
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+    transition: 0.2s;
+}
+.lista-admin li:hover { background-color: #fafafa; }
+.lista-admin li:last-child { border: none; }
+
+/* Informações do produto na lista */
+.prod-info strong { font-size: 16px; color: var(--text); display: block; }
+.prod-info small { color: #888; font-size: 13px; }
+
+/* Link para Estoque no final da lista */
+.ver-estoque-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    color: var(--primary-dark);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1px dashed var(--primary);
+    transition: 0.3s;
+}
+.ver-estoque-link:hover {
+    background-color: #fffbf0;
+    transform: translateY(-2px);
+}
+
+/* ... (Mantenha o resto do arquivo: Modal e Responsividade) ... */
+
+/* No media query mobile, adicione: */
+@media (max-width: 992px) {
+    /* ... */
+    .lista-admin li { flex-direction: column; align-items: flex-start; gap: 15px; }
+    .lista-admin li > div { width: 100%; }
+    .btn-acao-group { width: 100%; }
+    .btn-editar, .btn-deletar { flex: 1; text-align: center; } /* Botões expandem no mobile */
+}
+/* ==========================================================================
+   RESPONSIVIDADE (MOBILE)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .sidebar { transform: translateX(-100%); box-shadow: 4px 0 15px rgba(0,0,0,0.1); }
+    .sidebar.active { transform: translateX(0); }
+    
+    main { margin-left: 0; width: 100%; padding: 20px; }
+    .admin-header { justify-content: space-between; }
+    .menu-btn, .close-btn { display: block; }
+    
+    /* Classes utilitárias */
+    .mobile-only { display: flex !important; }
+    .desktop-only { display: none !important; }
+    
+    .cards-superior { grid-template-columns: 1fr; gap: 15px; } 
+    .marketing-canais, .checkbox-group { flex-direction: column; gap: 10px; }
+    .lista-admin li { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .lista-admin li > div { width: 100%; }
+    .lista-admin button { width: 100%; margin-bottom: 5px; text-align: center; }
+}
+
+.sidebar-overlay {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5); z-index: 999;
+}
+.sidebar.active ~ .sidebar-overlay { display: block; }
+
+/* MODAL */
+.modal-overlay {
+    display: none; position: fixed; z-index: 2000; left: 0; top: 0;
+    width: 100%; height: 100%; background: rgba(0,0,0,0.5);
+    align-items: center; justify-content: center; backdrop-filter: blur(2px);
+}
+.modal-content {
+    background: #fff; padding: 30px; border-radius: 10px; width: 90%; max-width: 600px;
+    position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto;
+}
+.modal-fechar { position: absolute; top: 15px; right: 20px; font-size: 24px; cursor: pointer; color: #999; }
